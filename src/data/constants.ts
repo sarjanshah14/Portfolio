@@ -348,7 +348,7 @@ export type Experience = {
   title: string;
   company: string;
   location: string;
-  description: string[];
+  work: { title: string; period: string; points: string[] }[];
   skills: SkillNames[];
 };
 
@@ -360,17 +360,78 @@ export const EXPERIENCE: Experience[] = [
     title: "AI Engineer Intern",
     company: "eInfochips – An Arrow Company",
     location: "Ahmedabad, Gujarat",
-    description: [
-      "Turned the company's internal AI platform into a desktop app for Windows and Linux using Electron, with all of its services packed into one installer.",
-      "Fine-tuned large language models on semiconductor data using LoRA and QLoRA, including tokenization and model evaluation.",
+    work: [
+      {
+        title: "CyberStudio: checking product security rules with AI",
+        period: "Aug 2026 – Present",
+        points: [
+          "Took over an early version from a colleague and built it out into six AI agents. They check a product's documents against 33 clauses of the EU Cyber Resilience Act and 14 security categories of the EN 18031 standard.",
+          "Built the document search behind it (RAG) on separate PgVector knowledge bases, combining search by meaning with search by keyword, so each finding comes with its evidence.",
+          "Added an assistant that drafts the question sheets sent to clients, which engineers used to write by hand. An engineer still reviews every question before it goes out.",
+          "Added a chatbot for asking questions about an uploaded product document, and Langfuse to trace what the agents do.",
+        ],
+      },
+      {
+        title: "AI Studio: from internal web platform to desktop app",
+        period: "Oct – Nov 2026",
+        points: [
+          "Turned a platform that only worked on the company network into desktop apps for Windows and Linux using Electron, so a client's data stays on their own machine.",
+          "Merged separate Docker services into one app with a single installer, and fixed the conflicts between their libraries.",
+          "Let each client connect their own AI model, either running locally or in the cloud.",
+        ],
+      },
+      {
+        title: "Stuntman: AI agent for software testing",
+        period: "Sep 2026",
+        points: [
+          "Built web-testing commands that turn Word, PDF and image specifications into test cases and Playwright test projects.",
+          "Worked on how the agents work together (Agno) and connect to outside tools (MCP).",
+          "Worked on a reviewer agent that flags expected results the specification doesn't support.",
+        ],
+      },
+      {
+        title: "AI workshop at St. Xavier's College",
+        period: "Aug 2026",
+        points: [
+          "Helped the eInfochips AI team run a three-hour, hands-on workshop for about 75 students. I got them set up and helped fix their code as they built their first AI agents.",
+        ],
+      },
+      {
+        title: "Budget Forecast Studio: planning tool for project managers",
+        period: "Jun – Jul 2026",
+        points: [
+          "Built new features for an internal app, including monthly budget forecasts, forecasts for upcoming work, project transfers and cover for absent managers.",
+          "Fixed bugs across the app.",
+        ],
+      },
+      {
+        title: "Document assistant: answers from client documents",
+        period: "May – Jun 2026",
+        points: [
+          "Moved from fine-tuning to a RAG system that bases its answers on the client's own documents. It answered more accurately than the fine-tuned model.",
+          "Measured answer quality with RAGAS, and adjusted the search and prompts as new types of document came in.",
+        ],
+      },
+      {
+        title: "Fine-tuning language models",
+        period: "Apr – May 2026",
+        points: [
+          "Collected and cleaned several hundred thousand rows of semiconductor data from internal teams, and created extra examples to fill the gaps.",
+          "Fine-tuned models with LoRA and QLoRA in mixed precision, and used the training curves to spot overfitting and underfitting.",
+          "Traced the problem to noisy data and recommended switching to RAG, which became the next project.",
+        ],
+      },
     ],
     skills: [
       SkillNames.PYTHON,
       SkillNames.PYTORCH,
       SkillNames.REACT,
+      SkillNames.TS,
+      SkillNames.ELECTRON,
+      SkillNames.DOCKER,
+      SkillNames.POSTGRES,
       SkillNames.GIT,
       SkillNames.GITHUB,
-      SkillNames.GCP,
     ],
   },
   {
@@ -380,14 +441,39 @@ export const EXPERIENCE: Experience[] = [
     title: "Software Developer Intern",
     company: "Navneet Education Limited",
     location: "Ahmedabad, Gujarat",
-    description: [
-      "Built a voice stock system on Google Cloud. Warehouse staff say a product code and a quantity, and it becomes a stock record.",
-      "Built invoice reading with the GCP Vision API that turns paper bills into structured data.",
-      "Built an internal RAG chatbot with Vertex AI Search that answers questions from product catalogues and company documents.",
+    work: [
+      {
+        title: "Chatbot for company documents",
+        period: "Feb – Mar 2026",
+        points: [
+          "Built the Python backend and document search for an internal chatbot using Vertex AI Search and the Discovery Engine API.",
+          "Staff could ask about product catalogues and company documents in plain language.",
+          "Connected it to a web page where they could type or speak their question.",
+        ],
+      },
+      {
+        title: "Reading invoices automatically",
+        period: "Dec 2025 – Jan 2026",
+        points: [
+          "Built a system with the Google Cloud Vision API that reads scanned and paper invoices.",
+          "It pulls out the billing details and organises them for the finance team.",
+        ],
+      },
+      {
+        title: "Recording warehouse stock by voice",
+        period: "Oct – Nov 2025",
+        points: [
+          "Built a Google Cloud Speech-to-Text system that lets warehouse staff say a product code and quantity instead of typing it.",
+          "Built a live version with a Flutter app and a FastAPI backend.",
+          "Matched what was heard against the product list, so a misheard code could still find the right product.",
+        ],
+      },
     ],
     skills: [
       SkillNames.PYTHON,
       SkillNames.GCP,
+      SkillNames.FASTAPI,
+      SkillNames.FLUTTER,
       SkillNames.DJANGO,
       SkillNames.PANDAS,
       SkillNames.NUMPY,

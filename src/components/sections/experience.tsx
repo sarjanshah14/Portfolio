@@ -79,11 +79,21 @@ const ExperienceCard = ({
           </div>
         </CardHeader>
         <CardContent className="space-y-6">
-          <ul className="list-disc list-outside ml-4 space-y-2 text-sm md:text-base text-zinc-600 dark:text-muted-foreground leading-relaxed">
-            {experience.description.map((point, i) => (
-              <li key={i}>{point}</li>
-            ))}
-          </ul>
+          {experience.work.map((item) => (
+            <div key={item.title}>
+              <div className="mb-2 flex flex-col md:flex-row md:items-baseline md:justify-between md:gap-4">
+                <h3 className="text-sm md:text-base font-semibold">{item.title}</h3>
+                <span className="shrink-0 font-mono text-xs text-zinc-500 dark:text-muted-foreground/70">
+                  {item.period}
+                </span>
+              </div>
+              <ul className="list-disc list-outside ml-4 space-y-2 text-sm md:text-base text-zinc-600 dark:text-muted-foreground leading-relaxed">
+                {item.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           <div className="flex flex-wrap gap-2">
             {experience.skills.map((skillName) => {
