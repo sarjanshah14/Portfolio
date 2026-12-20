@@ -80,10 +80,10 @@ const AchievementsSection = () => {
 
                                 <div className="space-y-4 text-muted-foreground leading-relaxed text-lg">
                                     <p>
-                                        Secured 2nd position in a highly competitive AI hackathon featuring top talent from across the region.
+                                        Came 2nd out of more than 250 teams.
                                     </p>
                                     <p>
-                                        We developed <strong>Sensor Guard</strong>, an innovative AI-driven security solution designed to enhance surveillance capabilities. Our project utilized advanced sensor integration and real-time data processing (trained on dummy data) to detect anomalies with high precision, showcasing our ability to solve complex real-world problems.
+                                        We developed <strong>SensorGuard</strong>, a platform that catches a sensor going wrong before anyone trusts its numbers. It flags unusual readings, estimates how far a sensor has drifted and suggests when to recalibrate it. It was trained on simulated data.
                                     </p>
                                 </div>
 

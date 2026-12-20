@@ -40,24 +40,27 @@ import {
   SiCelery,
   SiHtml5,
   SiCss3,
+  SiBlender,
 } from "react-icons/si";
 import { TbBrandFramerMotion } from "react-icons/tb";
 const BASE_PATH = "/assets/projects-screenshots";
 
-const ProjectsLinks = ({ live, repo }: { live: string; repo?: string }) => {
+const ProjectsLinks = ({ live, repo }: { live?: string; repo?: string }) => {
   return (
     <div className="flex flex-col md:flex-row items-center justify-start gap-3 my-3 mb-8">
-      <Link
-        className="font-mono underline flex gap-2"
-        rel="noopener"
-        target="_new"
-        href={live}
-      >
-        <Button variant={"default"} size={"sm"}>
-          Visit Website
-          <ArrowUpRight className="ml-3 w-5 h-5" />
-        </Button>
-      </Link>
+      {live && (
+        <Link
+          className="font-mono underline flex gap-2"
+          rel="noopener"
+          target="_new"
+          href={live}
+        >
+          <Button variant={"default"} size={"sm"}>
+            Visit Website
+            <ArrowUpRight className="ml-3 w-5 h-5" />
+          </Button>
+        </Link>
+      )}
       {repo && (
         <Link
           className="font-mono underline flex gap-2"
@@ -82,6 +85,18 @@ export type Skill = {
   icon: ReactNode;
 };
 const PROJECT_SKILLS = {
+  three: {
+    title: "Three.js",
+    bg: "black",
+    fg: "white",
+    icon: <SiThreedotjs />,
+  },
+  blender: {
+    title: "Blender",
+    bg: "black",
+    fg: "white",
+    icon: <SiBlender />,
+  },
   next: {
     title: "Next.js",
     bg: "black",
@@ -336,7 +351,7 @@ export type Project = {
   skills: { frontend: Skill[]; backend: Skill[] };
   content: React.ReactNode | any;
   github?: string;
-  live: string;
+  live?: string;
 };
 const projects: Project[] = [
   // ROW 1
@@ -655,6 +670,146 @@ const projects: Project[] = [
           <p className="font-mono mb-2">
             <strong>Backend:</strong> Python, Flask, MySQL.<br />
             <strong>Frontend:</strong> HTML, CSS, JavaScript, Jinja2 Templates.
+          </p>
+        </div>
+      );
+    },
+  },
+
+  // ROW 3
+  {
+    id: "hostel-sports-week",
+    category: "Web Application",
+    title: "Hostel Sports Week",
+    src: "/assets/projects-screenshots/hostel-sports-week/1.png",
+    screenshots: ["1.png"],
+    live: "https://smjv-parakram.vercel.app",
+    github: "https://github.com/sarjanshah14/sports",
+    skills: {
+      frontend: [
+        PROJECT_SKILLS.next,
+        PROJECT_SKILLS.react,
+      ],
+      backend: [
+        PROJECT_SKILLS.supabase,
+      ],
+    },
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Hostel Sports Week: Tournament Platform
+          </TypographyP>
+          <TypographyP className="font-mono text-center mb-4">
+            One place for every draw, fixture and result of a seven-sport hostel tournament. Built solo.
+          </TypographyP>
+
+          <ProjectsLinks live={this.live} repo={this.github} />
+
+          <TypographyH3 className="my-4 mt-8">Key Features</TypographyH3>
+          <ul className="list-disc ml-6 font-mono mb-4">
+            <li className="mb-2"><strong>No sign-up:</strong> Players enter a six-digit event code and see their matches.</li>
+            <li className="mb-2"><strong>For organisers:</strong> The sports committee logs in to create draws and enter results.</li>
+            <li className="mb-2"><strong>Seven sports:</strong> Badminton, pickleball, cricket, volleyball, chess, carrom and table tennis.</li>
+          </ul>
+
+          <SlideShow
+            images={this.screenshots.map((screenshot) => `${BASE_PATH}/${this.id}/${screenshot}`)}
+          />
+
+          <TypographyH3 className="my-4 mt-8">Tech Stack</TypographyH3>
+          <p className="font-mono mb-2">
+            Next.js, React, Supabase.
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "yellow-bay",
+    category: "3D Game",
+    title: "Yellow Bay",
+    src: "/assets/projects-screenshots/yellow-bay/1.png",
+    screenshots: ["1.png", "2.png", "3.png"],
+    live: "https://drparking.vercel.app",
+    skills: {
+      frontend: [
+        PROJECT_SKILLS.react,
+        PROJECT_SKILLS.three,
+      ],
+      backend: [],
+    },
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Yellow Bay: Street Racing and Parking
+          </TypographyP>
+          <TypographyP className="font-mono text-center mb-4">
+            A 3D driving game that runs in the browser, with nothing to install.
+          </TypographyP>
+
+          <ProjectsLinks live={this.live} repo={this.github} />
+
+          <TypographyH3 className="my-4 mt-8">Key Features</TypographyH3>
+          <ul className="list-disc ml-6 font-mono mb-4">
+            <li className="mb-2"><strong>Street racing:</strong> Circuits, highway sprints and a drift zone, with prize money and REP to earn.</li>
+            <li className="mb-2"><strong>Parking challenges:</strong> Put the car neatly between the lines.</li>
+            <li className="mb-2"><strong>Garage:</strong> Buy cars, then change their paint, rims and performance.</li>
+          </ul>
+
+          <SlideShow
+            images={this.screenshots.map((screenshot) => `${BASE_PATH}/${this.id}/${screenshot}`)}
+          />
+
+          <TypographyH3 className="my-4 mt-8">Tech Stack</TypographyH3>
+          <p className="font-mono mb-2">
+            React, Three.js (React Three Fiber).
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "domino-film",
+    category: "3D Animation",
+    title: "Domino Film",
+    src: "/assets/projects-screenshots/domino-film/1.png",
+    screenshots: ["1.png", "2.png", "3.png"],
+    github: "https://github.com/sarjanshah14/blender",
+    skills: {
+      frontend: [
+        PROJECT_SKILLS.blender,
+      ],
+      backend: [
+        PROJECT_SKILLS.python,
+      ],
+    },
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Domino Film: Made in Blender
+          </TypographyP>
+          <TypographyP className="font-mono text-center mb-4">
+            A short 3D film of about 450 falling dominoes, a marble and a seesaw.
+          </TypographyP>
+
+          <ProjectsLinks live={this.live} repo={this.github} />
+
+          <TypographyH3 className="my-4 mt-8">Key Features</TypographyH3>
+          <ul className="list-disc ml-6 font-mono mb-4">
+            <li className="mb-2"><strong>One script:</strong> A single Python script builds the scene and sets it going.</li>
+            <li className="mb-2"><strong>Nothing placed by hand:</strong> Every domino is positioned by the code.</li>
+          </ul>
+
+          <SlideShow
+            images={this.screenshots.map((screenshot) => `${BASE_PATH}/${this.id}/${screenshot}`)}
+          />
+
+          <TypographyH3 className="my-4 mt-8">Tech Stack</TypographyH3>
+          <p className="font-mono mb-2">
+            Blender, Python.
           </p>
         </div>
       );

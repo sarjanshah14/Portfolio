@@ -33,6 +33,9 @@ export enum SkillNames {
   PYTORCH = "pytorch",
   SQL = "sql",
   OCI = "oci",
+  SUPABASE = "supabase",
+  ELECTRON = "electron",
+  THREEJS = "threejs",
 }
 export type Skill = {
   id: number;
@@ -250,8 +253,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     id: 26,
     name: "sklearn",
     label: "scikit-learn",
-    shortDescription:
-      "Machine learning library for Python — classification, regression, clustering, and model evaluation",
+    shortDescription: "Python library for training and testing machine learning models",
     color: "#F7931E",
     icon: "https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg",
   },
@@ -292,8 +294,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     id: 31,
     name: "pytorch",
     label: "PyTorch",
-    shortDescription:
-      "Deep learning framework for model training with FP16/BF16 mixed-precision support",
+    shortDescription: "Deep learning framework for training and fine-tuning models",
     color: "#EE4C2C",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg",
   },
@@ -313,6 +314,30 @@ export const SKILLS: Record<SkillNames, Skill> = {
       "Oracle Cloud Infrastructure — certified AI Foundations Associate (Sep. 2025)",
     color: "#F80000",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg",
+  },
+  [SkillNames.SUPABASE]: {
+    id: 34,
+    name: "supabase",
+    label: "Supabase",
+    shortDescription: "Postgres database, logins and live updates for web apps",
+    color: "#3FCF8E",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg",
+  },
+  [SkillNames.ELECTRON]: {
+    id: 35,
+    name: "electron",
+    label: "Electron",
+    shortDescription: "Turns web apps into desktop apps for Windows and Linux",
+    color: "#47848F",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/electron/electron-original.svg",
+  },
+  [SkillNames.THREEJS]: {
+    id: 36,
+    name: "threejs",
+    label: "Three.js",
+    shortDescription: "3D graphics and games that run in the browser",
+    color: "#fff",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg",
   },
 };
 
@@ -336,12 +361,13 @@ export const EXPERIENCE: Experience[] = [
     company: "eInfochips – An Arrow Company",
     location: "Ahmedabad, Gujarat",
     description: [
-      "Executing parameter-efficient LLM fine-tuning using QLoRA and LoRA with FP16/BF16 mixed-precision training to adapt large language models on domain-specific semiconductor datasets.",
-      "Implementing transformer architecture internals — attention mechanisms, tokenization pipelines, and model evaluation metrics — within a production-grade semiconductor AI environment.",
+      "Turned the company's internal AI platform into a desktop app for Windows and Linux using Electron, with all of its services packed into one installer.",
+      "Fine-tuned large language models on semiconductor data using LoRA and QLoRA, including tokenization and model evaluation.",
     ],
     skills: [
       SkillNames.PYTHON,
       SkillNames.PYTORCH,
+      SkillNames.REACT,
       SkillNames.GIT,
       SkillNames.GITHUB,
       SkillNames.GCP,
@@ -355,9 +381,9 @@ export const EXPERIENCE: Experience[] = [
     company: "Navneet Education Limited",
     location: "Ahmedabad, Gujarat",
     description: [
-      "Engineered a Speech-to-Text voice logging system on GCP, converting spoken product codes and quantities into structured inventory records — eliminating manual data entry for warehouse teams.",
-      "Built an automated invoice OCR pipeline using GCP Vision API, extracting and structuring billing data from physical documents for finance operations.",
-      "Developed an internal RAG chatbot using Vertex AI Search and Discovery Engine API, enabling natural language querying over proprietary product catalogs and internal documentation.",
+      "Built a voice stock system on Google Cloud. Warehouse staff say a product code and a quantity, and it becomes a stock record.",
+      "Built invoice reading with the GCP Vision API that turns paper bills into structured data.",
+      "Built an internal RAG chatbot with Vertex AI Search that answers questions from product catalogues and company documents.",
     ],
     skills: [
       SkillNames.PYTHON,

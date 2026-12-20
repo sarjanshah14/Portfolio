@@ -16,7 +16,7 @@ const ExperienceSection = () => {
         <SectionHeader
           id="experience"
           title="Experience"
-          desc="From GCP AI pipelines to LLM fine-tuning in production."
+          desc="AI and software internships at eInfochips and Navneet."
           className="mb-12 md:mb-20 mt-0"
         />
 

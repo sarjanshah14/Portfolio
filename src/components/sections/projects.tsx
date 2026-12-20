@@ -34,7 +34,7 @@ const CloseButton = () => {
 
 const ProjectsSection = () => {
   return (
-    <SectionWrapper id="projects" className="max-w-7xl mx-auto md:h-[130vh]">
+    <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh]">
       <SectionHeader id='projects' title="Projects" />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {projects.map((project, index) => (
@@ -78,7 +78,7 @@ const Modall = ({ project }: { project: Project }) => {
           </SmoothScroll>
           <ModalFooter className="gap-4">
             <CloseButton />
-            <Link href={project.live} target="_blank">
+            <Link href={project.live ?? project.github ?? "#"} target="_blank">
               <button className="bg-black text-white dark:bg-white dark:text-black text-sm px-2 py-1 rounded-md border border-black w-28">
                 Visit
               </button>

@@ -86,16 +86,16 @@ const AboutSection = () => {
             >
               <h1 className="text-2xl md:text-3xl mb-10 lg:md-20 text-center font-bold">About me</h1>
               <p className="mb-6 text-roboto text-sm md:text-base">
-                I am an <strong className="text-brand">AI Engineer</strong> building production-grade intelligent systems at the intersection of machine learning and software engineering. Currently interning at <strong className="text-brand">eInfochips – An Arrow Company</strong>, where I execute <strong className="text-brand">parameter-efficient LLM fine-tuning</strong> using QLoRA and LoRA with FP16/BF16 mixed-precision training, and implement transformer architecture internals — attention mechanisms, tokenization pipelines, and model evaluation metrics — in a real semiconductor AI environment.
+                I am an <strong className="text-brand">AI Engineer</strong> who builds AI systems and the software around them. I am currently an intern at <strong className="text-brand">eInfochips – An Arrow Company</strong>, where I turned an internal AI platform into a <strong className="text-brand">desktop app for Windows and Linux</strong> and <strong className="text-brand">fine-tuned language models</strong> on semiconductor data.
               </p>
               <p className="mb-6 text-roboto text-sm md:text-base">
-                Previously at <strong className="text-brand">Navneet Education Limited</strong>, I engineered a <strong className="text-brand">Speech-to-Text voice logging system</strong> on GCP that eliminated manual warehouse data entry, built an <strong className="text-brand">automated invoice OCR pipeline</strong> using GCP Vision API for structured billing data extraction, and developed an <strong className="text-brand">internal RAG chatbot</strong> via Vertex AI Search and Discovery Engine API — enabling natural-language querying over proprietary product catalogs.
+                Before that I was at <strong className="text-brand">Navneet Education Limited</strong>, where I built a <strong className="text-brand">voice stock system</strong> that turns spoken product codes into stock records, <strong className="text-brand">invoice reading</strong> that turns paper bills into data, and an <strong className="text-brand">internal RAG chatbot</strong> that answers questions from company documents.
               </p>
               <p className="mb-6 text-roboto text-sm md:text-base">
-                My core technical stack spans <strong className="text-brand">Python, PyTorch, scikit-learn, Django, FastAPI</strong>, and <strong className="text-brand">Google Cloud Platform</strong> (Speech-to-Text, Vision API, Vertex AI). I hold a certification as an <strong className="text-brand">Oracle Cloud Infrastructure AI Foundations Associate</strong> and maintain a CGPA of 9.4 in B.E. Information Technology at Lok Jagruti University.
+                I mostly work with <strong className="text-brand">Python, PyTorch, scikit-learn, Django, FastAPI</strong>, and <strong className="text-brand">Google Cloud Platform</strong> (Speech-to-Text, Vision API, Vertex AI). I am an <strong className="text-brand">Oracle Cloud Infrastructure AI Foundations Associate</strong> and have a CGPA of 9.4 in B.E. Information Technology at Lok Jagruti University.
               </p>
               <p className="mb-10 text-roboto text-sm md:text-base">
-                I architect AI systems end-to-end — from data ingestion and model fine-tuning through REST API integration and full-stack deployment — with deep focus on <strong className="text-brand">MLOps</strong>, <strong className="text-brand">NLP</strong>, anomaly detection, and <strong className="text-brand">Retrieval-Augmented Generation (RAG)</strong>.
+                Outside work I build my own projects and take them to competitions. <strong className="text-brand">SensorGuard</strong> came 2nd at Hackovate LJ 2025, <strong className="text-brand">NutriLife</strong> came 2nd at the Triveni hackathon, and <strong className="text-brand">LetsPark</strong> came 3rd at Inventropreneur.
               </p>
             </div>
           </main>
